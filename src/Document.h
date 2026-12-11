@@ -1,4 +1,4 @@
-#pragma once
+п»ї#pragma once
 
 #include "Shipment.h"
 
@@ -7,7 +7,7 @@ public:
     explicit Document(bool urgent) : urgent_(urgent) {}
 
     std::string describe() const override {
-        return urgent_ ? "Терміновий документ" : "Звичайний документ";
+        return urgent_ ? "РўРµСЂРјС–РЅРѕРІРёР№ РґРѕРєСѓРјРµРЅС‚" : "Р—РІРёС‡Р°Р№РЅРёР№ РґРѕРєСѓРјРµРЅС‚";
     }
 
     int tariffUah() const override {

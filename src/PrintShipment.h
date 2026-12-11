@@ -1,4 +1,4 @@
-#pragma once
+п»ї#pragma once
 
 #include "Shipment.h"
 
@@ -6,6 +6,6 @@
 
 inline void printShipment(const Shipment& shipment, std::ostream& out) {
     out << shipment.describe() << " | "
-        << shipment.tariffUah() << " грн | "
-        << shipment.deliveryDays() << " дн.\n";
+        << shipment.tariffUah() << " РіСЂРЅ | "
+        << shipment.deliveryDays() << " РґРЅ.\n";
 }

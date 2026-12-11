@@ -1,4 +1,4 @@
-#pragma once
+п»ї#pragma once
 
 #include "Shipment.h"
 
@@ -10,16 +10,16 @@ class OversizedCargo final : public Shipment {
 public:
     explicit OversizedCargo(int weightKg) : weightKg_(weightKg) {
         if (weightKg <= 0) {
-            throw std::invalid_argument("Маса має бути додатною");
+            throw std::invalid_argument("РњР°СЃР° РјР°С” Р±СѓС‚Рё РґРѕРґР°С‚РЅРѕСЋ");
         }
 
         if (weightKg > (std::numeric_limits<int>::max() - 150) / 10) {
-            throw std::out_of_range("Маса завелика для розрахунку тарифу");
+            throw std::out_of_range("РњР°СЃР° Р·Р°РІРµР»РёРєР° РґР»СЏ СЂРѕР·СЂР°С…СѓРЅРєСѓ С‚Р°СЂРёС„Сѓ");
         }
     }
 
     std::string describe() const override {
-        return "Габаритний вантаж (" + std::to_string(weightKg_) + " кг)";
+        return "Р“Р°Р±Р°СЂРёС‚РЅРёР№ РІР°РЅС‚Р°Р¶ (" + std::to_string(weightKg_) + " РєРі)";
     }
 
     int tariffUah() const override {
