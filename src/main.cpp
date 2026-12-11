@@ -14,7 +14,7 @@ int main() {
 #ifdef _WIN32
     SetConsoleOutputCP(CP_UTF8);
 #endif
-
+    //1
     ShipmentCatalog catalog;
     catalog.add(std::make_unique<Document>(false));
     catalog.add(std::make_unique<Document>(true));
