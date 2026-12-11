@@ -22,4 +22,21 @@ int main() {
 
     std::cout << "Каталог відправлень\n";
     catalog.printCatalog(std::cout);
+
+    std::cout << "\nСума тарифів: "
+        << catalog.totalTariffUah() << " грн\n";
+
+    if (const Shipment* longest = catalog.longestDelivery()) {
+        std::cout << "Найдовша доставка: " << longest->describe()
+            << " — " << longest->deliveryDays() << " дн.\n";
+    }
+
+    const auto fastShipments = catalog.filter([](const Shipment& shipment) {
+        return shipment.deliveryDays() <= 2;
+        });
+
+    std::cout << "\nДоставка до 2 днів включно:\n";
+    for (const auto& description : fastShipments) {
+        std::cout << description << '\n';
+    }
 }
