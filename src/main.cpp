@@ -1,8 +1,9 @@
 ﻿#include "Document.h"
 #include "OversizedCargo.h"
-#include "PrintShipment.h"
+#include "ShipmentCatalog.h"
 
 #include <iostream>
+#include <memory>
 
 #ifdef _WIN32
 #define NOMINMAX
@@ -10,14 +11,15 @@
 #endif
 
 int main() {
-    #ifdef _WIN32
-        SetConsoleOutputCP(CP_UTF8);
-    #endif
+#ifdef _WIN32
+    SetConsoleOutputCP(CP_UTF8);
+#endif
 
+    ShipmentCatalog catalog;
+    catalog.add(std::make_unique<Document>(false));
+    catalog.add(std::make_unique<Document>(true));
+    catalog.add(std::make_unique<OversizedCargo>(40));
 
-    Document document(false);
-    OversizedCargo cargo(40);
-
-    printShipment(document, std::cout);
-    printShipment(cargo, std::cout);
+    std::cout << "Каталог відправлень\n";
+    catalog.printCatalog(std::cout);
 }
