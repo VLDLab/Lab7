@@ -22,4 +22,4 @@ add_executable(delivery
     src/Shipment.h
     src/Document.h
     src/OversizedCargo.h
- "src/PrintShipment.h")
+ "src/PrintShipment.h" "src/ShipmentCatalog.h")
