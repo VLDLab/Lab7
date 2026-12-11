@@ -10,19 +10,10 @@
 #include <windows.h>
 #endif
 
-void takeByValue(Shipment shipment) {
-    std::cout << "За значенням: " << shipment.describe() << '\n';
-}
-
 int main() {
 #ifdef _WIN32
     SetConsoleOutputCP(CP_UTF8);
 #endif
-    Document example(true);
-    std::cout << "Через посилання: ";
-    printShipment(example, std::cout);
-    takeByValue(example);
-
 
     ShipmentCatalog catalog;
     catalog.add(std::make_unique<Document>(false));

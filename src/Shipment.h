@@ -1,4 +1,4 @@
-﻿#pragma once
+#pragma once
 
 #include <string>
 
@@ -6,10 +6,9 @@ class Shipment {
 public:
     virtual ~Shipment() = default;
 
-    virtual std::string describe() const {
-        return "Базове відправлення";
-    }
-    virtual int tariffUah() const { return 0; }
-    virtual int deliveryDays() const { return 0; }
-    virtual Shipment* clone() const { return new Shipment(*this); }
+    virtual std::string describe() const = 0;
+    virtual int tariffUah() const = 0;
+    virtual int deliveryDays() const = 0;
+
+    virtual Shipment* clone() const = 0;
 };
