@@ -1,17 +1,23 @@
-#include "Document.h"
+п»ї#include "Document.h"
 #include "OversizedCargo.h"
+#include "PrintShipment.h"
 
 #include <iostream>
 
+#ifdef _WIN32
+#define NOMINMAX
+#include <windows.h>
+#endif
+
 int main() {
+    #ifdef _WIN32
+        SetConsoleOutputCP(CP_UTF8);
+    #endif
+
+
     Document document(false);
     OversizedCargo cargo(40);
 
-    std::cout << document.describe() << " | "
-        << document.tariffUah() << " грн | "
-        << document.deliveryDays() << " дн.\n";
-
-    std::cout << cargo.describe() << " | "
-        << cargo.tariffUah() << " грн | "
-        << cargo.deliveryDays() << " дн.\n";
+    printShipment(document, std::cout);
+    printShipment(cargo, std::cout);
 }

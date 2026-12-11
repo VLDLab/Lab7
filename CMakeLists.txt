@@ -12,9 +12,14 @@ if(ENABLE_SANITIZERS)
     add_link_options(-fsanitize=address,undefined)
 endif()
 
+if(MSVC)
+    add_compile_options(/utf-8)
+endif()
+
+
 add_executable(delivery
     src/main.cpp
     src/Shipment.h
     src/Document.h
     src/OversizedCargo.h
-)
+ "src/PrintShipment.h")
